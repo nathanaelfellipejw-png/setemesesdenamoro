@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nossos Momentos</title>
+
+<link rel="stylesheet" href="tela4.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Pacifico&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="glow"></div>
+
+<div class="container">
+
+<h1 class="titulo">
+N<span class="heart">❤</span>ssos Momentos
+</h1>
+
+<div class="slider">
+
+<div class="slide active">
+
+<p class="frase">
+Conhecer essa pessoa perfeita que é a Jamily.. me enche de alegria e emoção a cada dia..
+</p>
+
+<img src="jamilyft.jpeg" class="foto">
+
+</div>
+
+<div class="slide">
+
+<p class="frase">
+Poder namorar alguém que é tão linda em qualidades, tanto como em beleza também, isso é incrível..
+</p>
+
+<img src="jamily2.jpeg" class="foto">
+
+</div>
+
+<div class="slide">
+
+<p class="frase">
+Cada momento que passamos juntos..
+</p>
+
+<div class="duas-fotos">
+
+<img src="mine1.jpeg" class="foto">
+<img src="roblox1.jpeg" class="foto">
+
+</div>
+
+</div>
+
+<div class="slide">
+
+<p class="frase">
+Cada ligação de voz..
+</p>
+
+<img src="call.jpeg" class="foto">
+
+</div>
+
+<div class="slide">
+
+<p class="frase">
+Cada chamada de vídeo..
+</p>
+
+<img src="video.jpeg" class="foto">
+
+</div>
+
+<div class="slide">
+
+<p class="frase">
+Cada jogo que jogamos kkkk..
+</p>
+
+<div class="duas-fotos">
+
+<img src="jg1.jpeg" class="foto">
+<img src="jg2.jpeg" class="foto">
+
+</div>
+
+</div>
+
+<div class="slide">
+
+<p class="frase">
+Me faz querer estar com você cada vez mais amor.. cada dia, cada momento.. porque quando a gente ama, a gente ama de verdade, e poder passar esses momentos juntos.. se torna uma das melhores coisas que poderíamos ter. 💗
+</p>
+
+</div>
+
+</div>
+
+<button class="next" onclick="proximo()">→</button>
+
+<div class="dots" id="dots"></div>
+
+<div class="botao-area">
+
+<button onclick="irContagem()">Contagem..</button>
+
+</div>
+
+</div>
+
+<script>
+
+let slides = document.querySelectorAll(".slide")
+let index = 0
+
+function mostrarSlide(i){
+
+slides.forEach(s => s.classList.remove("active"))
+
+slides[i].classList.add("active")
+
+atualizarDots()
+
+}
+
+function proximo(){
+
+index++
+
+if(index >= slides.length){
+index = 0
+}
+
+mostrarSlide(index)
+
+}
+
+setInterval(()=>{
+
+index++
+
+if(index >= slides.length){
+index = 0
+}
+
+mostrarSlide(index)
+
+},500000)
+
+function irContagem(){
+
+window.location.href="tela3.html"
+
+}
+
+/* DOTS */
+
+const dotsContainer = document.getElementById("dots")
+
+slides.forEach((s,i)=>{
+
+let dot = document.createElement("div")
+
+dot.classList.add("dot")
+
+dot.onclick = ()=>{
+
+index = i
+mostrarSlide(index)
+
+}
+
+dotsContainer.appendChild(dot)
+
+})
+
+function atualizarDots(){
+
+let dots = document.querySelectorAll(".dot")
+
+dots.forEach(d=>d.classList.remove("active"))
+
+dots[index].classList.add("active")
+
+}
+
+atualizarDots()
+
+/* CORAÇÕES */
+
+function criarCoracao(){
+
+const heart = document.createElement("div")
+
+heart.classList.add("heart-fall")
+
+const cores = ["#7a00ff","#00ff88","#8e2bff"]
+
+heart.style.left = Math.random()*100+"vw"
+
+heart.style.animationDuration = (Math.random()*6+6)+"s"
+
+heart.style.color = cores[Math.floor(Math.random()*cores.length)]
+
+heart.innerHTML="❤"
+
+document.getElementById("hearts").appendChild(heart)
+
+setTimeout(()=>{
+heart.remove()
+},12000)
+
+}
+
+setInterval(criarCoracao,500)
+
+</script>
+
+</body>
+</html>

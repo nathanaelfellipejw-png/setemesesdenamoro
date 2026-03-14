@@ -1,0 +1,319 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+background:radial-gradient(circle,#1b0030,#000);
+
+color:white;
+
+font-family:"Poppins",sans-serif;
+
+line-height:1.9;
+
+overflow-x:hidden;
+
+}
+
+/* corações fundo */
+
+.hearts{
+
+position:fixed;
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+z-index:0;
+pointer-events:none;
+
+}
+
+.heart-fall{
+
+position:absolute;
+top:-10px;
+
+font-size:20px;
+opacity:0.3;
+
+animation:cair linear infinite;
+
+}
+
+@keyframes cair{
+
+0%{
+transform:translateY(-10vh);
+}
+
+100%{
+transform:translateY(110vh);
+}
+
+}
+
+/* seção */
+
+.section{
+
+max-width:900px;
+margin:auto;
+
+padding:120px 30px;
+
+position:relative;
+z-index:2;
+
+}
+
+/* titulo */
+
+.titulo{
+
+font-family:"Bungee",cursive;
+
+font-size:3.2rem;
+
+text-align:center;
+
+margin-bottom:60px;
+
+}
+
+.heart{
+
+color:white;
+font-size:0.9em;
+
+}
+
+/* PLAYER MUSICA */
+
+.music-player{
+
+display:flex;
+
+align-items:center;
+justify-content:center;
+
+gap:18px;
+
+margin-top:-25px;
+margin-bottom:45px;
+
+flex-wrap:wrap;
+
+}
+
+/* botão play */
+
+.music-player button{
+
+width:56px;
+height:56px;
+
+border-radius:50%;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+border:none;
+
+font-size:22px;
+line-height:1;
+
+cursor:pointer;
+
+background:linear-gradient(45deg,#7a00ff,#9c4dff);
+
+color:white;
+
+box-shadow:0 0 15px rgba(122,0,255,0.6);
+
+transition:0.25s;
+
+}
+
+/* hover */
+
+.music-player button:hover{
+
+transform:scale(1.08);
+
+box-shadow:0 0 25px rgba(122,0,255,0.8);
+
+}
+
+/* animação batida */
+
+.music-player button.playing{
+
+animation:batida 1s infinite;
+
+}
+
+@keyframes batida{
+
+0%{transform:scale(1)}
+
+25%{transform:scale(1.07)}
+
+50%{transform:scale(1)}
+
+75%{transform:scale(1.12)}
+
+100%{transform:scale(1)}
+
+}
+
+/* barra volume */
+
+#volume{
+
+width:210px;
+cursor:pointer;
+
+accent-color:#7a00ff;
+
+}
+
+/* carta */
+
+.carta{
+
+font-family:"Dancing Script",cursive;
+
+font-size:1.7rem;
+
+text-align:left;
+
+text-shadow:
+0 0 8px rgba(255,255,255,0.4),
+0 0 18px rgba(200,150,255,0.3);
+
+}
+
+/* área botão */
+
+.botao-area{
+
+margin-top:80px;
+text-align:center;
+
+}
+
+/* botão */
+
+button{
+
+padding:14px 35px;
+
+border:2px solid white;
+
+border-radius:30px;
+
+font-size:1rem;
+
+cursor:pointer;
+
+background:linear-gradient(45deg,#7a00ff,#9c4dff);
+
+color:white;
+
+transition:0.3s;
+
+box-shadow:0 5px 20px rgba(122,0,255,0.4);
+
+}
+
+button:hover{
+
+transform:translateY(-3px);
+
+box-shadow:0 10px 25px rgba(122,0,255,0.6);
+
+}
+
+/* animação scroll */
+
+.hidden{
+
+opacity:0;
+transform:translateY(70px);
+
+transition:all 1s;
+
+}
+
+.show{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+/* RESPONSIVO */
+
+@media(max-width:600px){
+
+.section{
+
+padding:90px 18px;
+
+}
+
+.titulo{
+
+font-size:2rem;
+
+margin-bottom:40px;
+
+}
+
+/* player */
+
+.music-player{
+
+gap:12px;
+
+margin-top:-10px;
+margin-bottom:30px;
+
+}
+
+/* botão play */
+
+.music-player button{
+
+width:65px;
+height:65px;
+
+font-size:20px;
+
+}
+
+/* barra volume */
+
+#volume{
+
+width:140px;
+
+}
+
+/* texto */
+
+.carta{
+
+font-size:1.35rem;
+line-height:1.7;
+
+}
+
+}

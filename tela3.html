@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nossa contagem</title>
+
+<link rel="stylesheet" href="tela3.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="container">
+
+<h1 class="titulo">Juntos há ↓</h1>
+
+<div class="frase">
+
+<p class="texto">
+Que se passe o tempo amor..cada dia, mais apaixonado por você..
+</p>
+
+<p class="assinatura">
+Amor, carinho, gratidão, felicidade..você tem me feito sentir um namorado muito sortudo, por ter alguém como você..💜
+</p>
+
+</div>
+
+<div class="contador">
+
+<div class="box">
+<span id="meses">0</span>
+<p>Meses</p>
+</div>
+
+<div class="box">
+<span id="semanas">0</span>
+<p>Semanas</p>
+</div>
+
+<div class="box">
+<span id="dias">0</span>
+<p>Dias</p>
+</div>
+
+<div class="box">
+<span id="horas">0</span>
+<p>Horas</p>
+</div>
+
+<div class="box">
+<span id="minutos">0</span>
+<p>Minutos</p>
+</div>
+
+<div class="box">
+<span id="segundos">0</span>
+<p>Segundos</p>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const inicio = new Date("2025-08-15T00:00:00")
+
+function atualizarContador(){
+
+const agora = new Date()
+
+const diff = agora - inicio
+
+const segundos = Math.floor(diff/1000)
+const minutos = Math.floor(segundos/60)
+const horas = Math.floor(minutos/60)
+const dias = Math.floor(horas/24)
+const semanas = Math.floor(dias/7)
+const meses = Math.floor(dias/30)
+
+document.getElementById("meses").innerText = meses
+document.getElementById("semanas").innerText = semanas
+document.getElementById("dias").innerText = dias
+document.getElementById("horas").innerText = horas
+document.getElementById("minutos").innerText = minutos
+document.getElementById("segundos").innerText = segundos
+
+}
+
+setInterval(atualizarContador,1000)
+
+</script>
+
+</body>
+</html>

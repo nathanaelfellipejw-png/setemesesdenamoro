@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nós dois</title>
+
+<link rel="stylesheet" href="tela2.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Dancing+Script:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<section class="section hidden">
+
+<h1 class="titulo">
+Nossa Hist<span class="heart">❤</span>ria
+</h1>
+
+<!-- PLAYER DE MUSICA -->
+
+<div class="music-player">
+
+<button id="playBtn">▶</button>
+
+<input type="range" id="volume" min="0" max="1" step="0.01" value="0.2">
+
+</div>
+
+<audio id="musica" loop>
+<source src="jamilysitess.mp3" type="audio/mpeg">
+</audio>
+
+<div class="carta">
+
+Hoje faz 7 meses que tenho vc na minha vida, e sinceramente bb..que presente maravilhoso foi ter te encontrado. Parece que cada dia que passa eu tenho ainda mais certeza de que vc é alguém muito especial pra mim meu amor. Em meio a tanta gente no mundo, foi logo vc que conquistou meu coração de um jeito tão bonito, tão único.
+
+<p>
+Minha princesinha, vc nem imagina o quanto vc me faz bem. Tem dias que eu posso estar cansado, preocupado ou com a cabeça cheia..mas é só aparecer uma mensagem sua, só ouvir vc, só lembrar de vc, que tudo já fica mais leve. Vc tem esse jeitinho que acalma meu coração, que me faz sorrir sozinho igual bobo, que me faz sentir amado de verdade. E isso é algo que eu guardo com muito carinho dentro de mim meu bem.
+</p>
+
+<p>
+Minha flor, cada conversa nossa, cada risada, cada momento que a gente passa junto, mesmo que seja só conversando ou passando tempo um com o outro, já faz meu dia valer a pena. Eu gosto de vc de um jeito que é difícil até explicar em palavras..é um carinho enorme, um amor que cresce cada vez mais.
+</p>
+
+<p>
+E sabe uma coisa que eu penso muito? No dia em que finalmente vou poder te ver. Eu fico imaginando como vai ser esse momento..poder olhar nos seus olhos, poder te abraçar bem forte, poder finalmente estar pertinho de vc. Eu espero por esse dia com muita alegria no coração, mesmo que ainda leve um tempinho. Porque quando a gente ama de verdade, esperar também vira parte da história.
+</p>
+
+<p>
+Meu amor, vc me faz sentir alguém importante, alguém amado, alguém feliz. Vc trouxe muita cor pros meus dias, muita alegria pro meu coração. E eu sou muito grato por ter vc comigo, por compartilhar a vida, os pensamentos, as risadas e até os momentos simples.
+</p>
+
+<p>
+Hoje são 7 meses..mas eu desejo que venham muitos e muitos outros pela frente. Porque ao seu lado eu aprendi que amar também é cuidar, valorizar e querer ver o outro feliz todos os dias.
+</p>
+
+<p>
+Eu te amo muitoooo minha princesaa, minha tutuquinhaaa, meu bemm, meu amorrr, minha bb perfeita! Obrigado por fazer parte da minha vida e por tornar tudo mais bonitoo.
+</p>
+
+<p>
+Com todo carinho..
+Nathan 💚
+</p>
+
+</div>
+
+<div class="botao-area">
+
+<button onclick="irContagem()">Momentos..</button>
+
+</div>
+
+</section>
+
+<script>
+
+/* PLAYER */
+
+const musica = document.getElementById("musica")
+const playBtn = document.getElementById("playBtn")
+const volume = document.getElementById("volume")
+
+volume.addEventListener("input", () => {
+
+musica.volume = volume.value
+
+})
+
+playBtn.addEventListener("click", () => {
+
+if(musica.paused){
+
+musica.play()
+playBtn.innerHTML = "❚❚"
+
+}else{
+
+musica.pause()
+playBtn.innerHTML = "▶"
+
+}
+
+})
+
+
+/* animação ao rolar */
+
+const elements = document.querySelectorAll(".hidden")
+
+const observer = new IntersectionObserver(entries => {
+
+entries.forEach(entry => {
+
+if(entry.isIntersecting){
+
+entry.target.classList.add("show")
+
+}
+
+})
+
+})
+
+elements.forEach(el => observer.observe(el))
+
+
+/* botão */
+
+function irContagem(){
+
+window.location.href="tela4.html"
+
+}
+
+
+/* corações caindo */
+
+function criarCoracao(){
+
+const heart = document.createElement("div")
+
+heart.classList.add("heart-fall")
+
+const cores = ["#7a00ff","#00ff88","#8e2bff"]
+
+heart.style.left = Math.random()*100+"vw"
+
+heart.style.animationDuration = (Math.random()*6+6)+"s"
+
+heart.style.color = cores[Math.floor(Math.random()*cores.length)]
+
+heart.innerHTML="❤"
+
+document.getElementById("hearts").appendChild(heart)
+
+setTimeout(()=>{
+heart.remove()
+},12000)
+
+}
+
+setInterval(criarCoracao,500)
+
+</script>
+
+</body>
+</html>

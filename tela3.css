@@ -1,0 +1,235 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+min-height:100vh;
+
+display:flex;
+
+align-items:flex-start;
+
+justify-content:center;
+
+font-family:"Poppins",sans-serif;
+
+background:url("jamilyyy.jpeg") center/cover no-repeat fixed;
+
+color:white;
+
+padding:40px 15px;
+
+}
+
+/* escurecer fundo */
+
+.overlay{
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:rgba(0,0,0,0.65);
+
+z-index:0;
+
+}
+
+/* container */
+
+.container{
+
+position:relative;
+
+z-index:2;
+
+text-align:center;
+
+width:100%;
+
+max-width:650px;
+
+margin-top:40px;
+
+}
+
+/* titulo */
+
+.titulo{
+
+font-family:"Bungee",cursive;
+
+font-size:3rem;
+
+margin-bottom:25px;
+
+text-shadow:
+0 0 12px rgba(255,255,255,0.7),
+0 0 25px rgba(160,100,255,0.6);
+
+animation:aparecer 1.2s ease;
+
+}
+
+/* frase */
+
+.frase{
+
+margin-bottom:40px;
+
+animation:aparecer 1.8s ease;
+
+}
+
+.texto{
+
+font-size:1.4rem;
+
+text-shadow:
+0 0 10px rgba(255,255,255,0.5),
+0 0 18px rgba(160,100,255,0.4);
+
+margin-bottom:10px;
+
+}
+
+.assinatura{
+
+font-size:0.95rem;
+
+opacity:0.85;
+
+letter-spacing:1px;
+
+}
+
+/* contador */
+
+.contador{
+
+display:flex;
+
+flex-direction:column;
+
+gap:18px;
+
+}
+
+/* caixas retangulares */
+
+.box{
+
+background:rgba(255,255,255,0.08);
+
+border:1px solid rgba(255,255,255,0.25);
+
+backdrop-filter:blur(8px);
+
+padding:24px 30px;
+
+border-radius:15px;
+
+width:100%;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+box-shadow:
+0 0 15px rgba(140,0,255,0.4),
+0 0 30px rgba(140,0,255,0.2);
+
+transition:0.35s;
+
+animation:aparecer 1s ease;
+
+}
+
+/* números */
+
+.box span{
+
+font-size:2.3rem;
+
+font-weight:600;
+
+}
+
+/* texto */
+
+.box p{
+
+font-size:1.1rem;
+
+letter-spacing:1px;
+
+opacity:0.9;
+
+}
+
+/* efeito hover */
+
+.box:hover{
+
+transform:scale(1.04);
+
+box-shadow:
+0 0 20px rgba(200,100,255,0.8),
+0 0 40px rgba(200,100,255,0.4);
+
+}
+
+/* animação */
+
+@keyframes aparecer{
+
+from{
+opacity:0;
+transform:translateY(40px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+/* responsividade */
+
+@media(max-width:600px){
+
+.titulo{
+font-size:2.1rem;
+}
+
+.texto{
+font-size:1.2rem;
+}
+
+.assinatura{
+font-size:0.85rem;
+}
+
+.box{
+padding:18px 20px;
+}
+
+.box span{
+font-size:1.9rem;
+}
+
+.box p{
+font-size:0.95rem;
+}
+
+}
